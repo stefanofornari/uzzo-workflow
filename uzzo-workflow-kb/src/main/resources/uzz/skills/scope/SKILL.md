@@ -2,14 +2,15 @@
 name: uzzo-scope
 description: Scope a new feature or review an existing scope from a description or high-level requirements; interactively ask clarifying questions, fix in/out boundaries, and write a standard scope.md.
 metadata:
-    version: "20261117"
+    version: "20261129"
 ---
 
-# Skill: Scope
+# Skill: Scope a new or existing feature for a Uzzo driven project
 
 Turn a description, a rough idea or a list of high-level requirements into a precise scope: what is delivered now, what is explicitly not, and the decisions taken to get there. Also use it to review an existing scope or a proposed change to it (gaps, contradictions, overlap, ambiguities). The output is a `scope.md` the user can later turn into user stories.
 
 Use it when the user asks to scope, review the scope of, or refine the boundaries of an application, feature, domain or change. It does not write user stories or code.
+Use skill `uzzo-kb` to learn how to structure
 
 ## Modes
 
@@ -21,7 +22,7 @@ If unclear which one applies, ask the user.
 ## Pipeline
 
 ### 1. Read before asking
-Look at what already exists, in particular using skill `uzzo-kb`, if available: the main scope file, other scope files in the project, the stories index, the project reference docs (coding standard, development framework). Note what the request overlaps with, depends on, or contradicts. Never ask something the project already answers. Do not duplicate existing stories or capabilities: reference them.
+Look at what already exists: the main scope file, other scope files in the project, the stories index, the project reference docs (coding standard, development framework). Note what the request overlaps with, depends on, or contradicts. Never ask something the project already answers. Do not duplicate existing stories or capabilities: reference them.
 
 ### 2. Clarify (at most 3 questions at a time)
 - Ask only about what changes the scope: who triggers it, where the data comes from, what is explicitly excluded, defaults and limits, failure behaviour, platform assumptions.

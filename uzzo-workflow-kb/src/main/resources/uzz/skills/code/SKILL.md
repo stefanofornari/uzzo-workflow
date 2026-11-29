@@ -2,7 +2,7 @@
 name: uzzo-code
 description: Safely and systematically evaluates, plans, and implements a vertical user story using TDD while updating an active notes.md file and the story's status. Use whenever the user asks to implement, build, or code up a user story (especially one produced by uzzo-story), or asks to work a story from spec to tested code.
 metadata:
-  version: "20260929"
+  version: "20261129"
 ---
 
 # Skill: Implement User Story
@@ -11,6 +11,7 @@ metadata:
 Safely and systematically implement a user story from specification to tested code, adhering to project coding standards and architectural rules.
 
 This skill needs to: read and edit files, create files, list directories, and run shell/build commands (to execute the test suite). Use whichever such tools are available in the current environment.
+Use skill `uzzo-kb` to learn how to structure
 
 ## Input Requirements
 - A target user story identified by its ID (e.g. `auth/US-000012`), located at `uzz/stories/[DOMAIN]/[US-ID]/[US-ID].md`, with its title, description, and BDD acceptance criteria.

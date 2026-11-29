@@ -2,16 +2,16 @@
 name: uzzo-story
 description: Analyzes a scope.md file (and an optional users.md for persona/actor mapping) to break its functional domains into actionable, INVEST-compliant user stories with BDD/Gherkin acceptance criteria. Writes one markdown file per story under uzz/stories/[DOMAIN]/[US-ID]/, plus a domain-indexed index.md. Use this skill whenever the user asks to generate, break down, split, or update user stories from a scope or requirements document, mentions INVEST criteria or Gherkin/BDD acceptance criteria, or wants a scope.md turned into a backlog of stories — even if they don't say "user story generator" by name.
 metadata:
-  version: "20261117"
+  version: "20261129"
 ---
 
-# Skill: Generate User Stories from Scope
+# Skill: Generate User Stories from Scope for a Uzzo driven project
 
 ## Goal
 Analyze a `scope.md` file and systematically break down its functional domains into actionable, **INVEST-compliant user stories** complete with **BDD (Given/When/Then) acceptance criteria**.
 
 This skill needs to: read files, create nested directories, and create/edit markdown files. Use whichever file-reading and file-writing tools are available in the current environment — the workflow below is described in terms of what needs to happen, not specific tool names.
-
+Use skill `uzzo-kb` to learn how the project information is structured.
 ---
 
 ## Execution Rules & Standards
