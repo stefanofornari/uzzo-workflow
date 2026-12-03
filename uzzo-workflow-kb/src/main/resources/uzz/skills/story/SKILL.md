@@ -11,7 +11,7 @@ metadata:
 Analyze a `scope.md` file and systematically break down its functional domains into actionable, **INVEST-compliant user stories** complete with **BDD (Given/When/Then) acceptance criteria**.
 
 This skill needs to: read files, create nested directories, and create/edit markdown files. Use whichever file-reading and file-writing tools are available in the current environment — the workflow below is described in terms of what needs to happen, not specific tool names.
-Use skill `uzzo-kb` to learn how the project information is structured.
+Use skill `uzzo-kb` to learn how to structure project information and Uzzo KB articles.
 ---
 
 ## Execution Rules & Standards

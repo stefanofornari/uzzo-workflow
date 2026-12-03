@@ -10,7 +10,7 @@ metadata:
 Turn a description, a rough idea or a list of high-level requirements into a precise scope: what is delivered now, what is explicitly not, and the decisions taken to get there. Also use it to review an existing scope or a proposed change to it (gaps, contradictions, overlap, ambiguities). The output is a `scope.md` the user can later turn into user stories.
 
 Use it when the user asks to scope, review the scope of, or refine the boundaries of an application, feature, domain or change. It does not write user stories or code.
-Use skill `uzzo-kb` to learn how to structure
+Use skill `uzzo-kb` to learn how to structure project information and Uzzo KB articles.
 
 ## Modes
 

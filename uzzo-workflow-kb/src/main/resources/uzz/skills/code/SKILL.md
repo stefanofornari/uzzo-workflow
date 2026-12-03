@@ -11,7 +11,7 @@ metadata:
 Safely and systematically implement a user story from specification to tested code, adhering to project coding standards and architectural rules.
 
 This skill needs to: read and edit files, create files, list directories, and run shell/build commands (to execute the test suite). Use whichever such tools are available in the current environment.
-Use skill `uzzo-kb` to learn how to structure
+Use skill `uzzo-kb` to learn how to structure project information and Uzzo KB articles.
 
 ## Input Requirements
 - A target user story identified by its ID (e.g. `auth/US-000012`), located at `uzz/stories/[DOMAIN]/[US-ID]/[US-ID].md`, with its title, description, and BDD acceptance criteria.

@@ -25,6 +25,13 @@ The knowledge base consists of articles written in Markdown, organized into four
 - **Full Relative Path References**: Identify and reference articles by their complete relative path (e.g., `stories/auth/US-000101/US-000101.md`).
 - **Keywords Requirement**: Every knowledge base article MUST conclude with a `### Keywords` section containing relevant search and categorization tags.
 
+## Initialization Precondition
+
+Before creating, moving, or updating knowledge base articles, verify that the target knowledge base root `uzz/` exists and has its required layout (`library/`, `project/`, `skills/`, `stories/`).
+
+- **If missing or incomplete:** Follow the **`uzzo-init`** skill first to create or repair the directory skeleton and baseline files (respecting `uzzo-init`'s idempotent and non-destructive rules), then carry out the requested `uzzo-kb` task.
+- **If already present:** Skip initialization and apply the `uzzo-kb` rules below directly.
+
 ---
 
 ## User Story Specification (`stories/`)
