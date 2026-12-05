@@ -2,7 +2,7 @@
 name: uzzo-scope
 description: Scope a new feature or review an existing scope from a description or high-level requirements; interactively ask clarifying questions, fix in/out boundaries, and write a standard scope.md.
 metadata:
-    version: "20261129"
+    version: "202612"
 ---
 
 # Skill: Scope a new or existing feature for a Uzzo driven project
@@ -10,7 +10,7 @@ metadata:
 Turn a description, a rough idea or a list of high-level requirements into a precise scope: what is delivered now, what is explicitly not, and the decisions taken to get there. Also use it to review an existing scope or a proposed change to it (gaps, contradictions, overlap, ambiguities). The output is a `scope.md` the user can later turn into user stories.
 
 Use it when the user asks to scope, review the scope of, or refine the boundaries of an application, feature, domain or change. It does not write user stories or code.
-Use skill `uzzo-kb` to learn how to structure project information and Uzzo KB articles.
+Use skill `uzzo-kb` to learn how to structure project information and Uzzo KB articles. Stick to uzzo-kb instructions to write/update content.
 
 ## Modes
 
@@ -22,7 +22,16 @@ If unclear which one applies, ask the user.
 ## Pipeline
 
 ### 1. Read before asking
-Look at what already exists: the main scope file, other scope files in the project, the stories index, the project reference docs (coding standard, development framework). Note what the request overlaps with, depends on, or contradicts. Never ask something the project already answers. Do not duplicate existing stories or capabilities: reference them.
+1.1. Look at what already exists:
+     - if Uzzo KB is already in place:
+       - the main scope file and referenced scopes
+       - the stories index,
+       - the project reference docs (coding standard, development framework).
+     - if Uzzo KB is not in place:
+       - REAME.md
+       - project build file
+       - source files
+ 1.2. Note what the request overlaps with, depends on, or contradicts. Never ask something the project already answers. Do not duplicate existing stories or capabilities: reference them.
 
 ### 2. Clarify (at most 3 questions at a time)
 - Ask only about what changes the scope: who triggers it, where the data comes from, what is explicitly excluded, defaults and limits, failure behaviour, platform assumptions.
@@ -46,7 +55,10 @@ Partition all discussed capabilities into two mutually exclusive groups:
 Report findings briefly, most important first, with a suggested fix for each.
 
 ### 5. Write the scope
-Put the file where the project keeps scopes (typically a `scope.md` in the domain folder, referenced from the main scope file). Follow exactly this template:
+- Save the scope file accordingly to the Uzzo KB structure
+- If scope is still generic or the project is small, just update the main scope.md
+- If the scpe activity is about a portion of the project where more domains are clearly identifiable, write/update `scope.md` in the domain folder, referenced from the main scope file).
+- Follow exactly this template:
 
 ```
 # Project Name: <name> (and domain, if it is a domain scope)
@@ -75,7 +87,7 @@ Put the file where the project keeps scopes (typically a `scope.md` in the domai
 * ...
 ```
 
-If the user has not asked for the file yet, show the scope in the reply and offer to save it. Update the main scope file with a link to a new domain scope.
+- If the user has not asked for the file yet, show the scope in the reply and offer to save it. Update the main scope file with a link to a new domain scope.
 
 ### 6. Close
 Say in a few lines what was decided and what stays out. Offer the next step (turning the scope into user stories) without starting it.

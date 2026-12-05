@@ -2,7 +2,7 @@
 name: uzzo-code
 description: Safely and systematically evaluates, plans, and implements a vertical user story using TDD while updating an active notes.md file and the story's status. Use whenever the user asks to implement, build, or code up a user story (especially one produced by uzzo-story), or asks to work a story from spec to tested code.
 metadata:
-  version: "20261129"
+  version: "20261203"
 ---
 
 # Skill: Implement User Story
@@ -13,6 +13,11 @@ Safely and systematically implement a user story from specification to tested co
 This skill needs to: read and edit files, create files, list directories, and run shell/build commands (to execute the test suite). Use whichever such tools are available in the current environment.
 Use skill `uzzo-kb` to learn how to structure project information and Uzzo KB articles.
 
+## Prerequisites
+- **Uzzo Knowledge Base**: The Uzzo knowlede base must be already in place accordingly to Uzzo KB. If any of the top level folder of the Uzzo KB does not exists, use skill uzzo-init to create or repair the project structure
+- **User Story**: The mentioned user story must exist; if not, use skill uzzo-scope to scope the feature
+- **Tool Chain and Build System**: If the Uzzo KB does not contain information about the type of project (eg: web booking application), tech stack (e.g. golang toolchain), build  (e.g. maven), use skill uzzo-scope to gather the needed information
+
 ## Input Requirements
 - A target user story identified by its ID (e.g. `auth/US-000012`), located at `uzz/stories/[DOMAIN]/[US-ID]/[US-ID].md`, with its title, description, and BDD acceptance criteria.
 - Project context: `scope.md`, plus the coding-standard and development-framework docs it points to under "Project Reference Docs" (fall back to the project's own convention if `scope.md` doesn't specify one).
@@ -20,6 +25,9 @@ Use skill `uzzo-kb` to learn how to structure project information and Uzzo KB ar
 ---
 
 ## Execution Pipeline
+
+### Step 0: Check Prerequisites
+Before starting any work, check if the prerequisites are met and if not act accordingly as escibed in the Prerequisite section.
 
 ### Step 1: Story Size & Complexity Assessment
 Before writing any code, evaluate the user story against the **INVEST** principles:

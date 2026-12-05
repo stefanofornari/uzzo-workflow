@@ -34,16 +34,14 @@ public class UzzoAgentBuilder {
     }
 
     /**
-     * Same as {@link #ScopeAgentBuilder()}, but the skill is loaded through the given
+     * Same as {@link #ScopeAgentBuilder()}, but the skills are loaded through the given
      * {@link AgentSystemMessage}, so that a host can change where skills come from.
      */
     public static AiServices<UzzoScopeAgent> ScopeAgentBuilder(final AgentSystemMessage skills) {
-        final KbSkill kb = new KbSkill(skills);
+        final AgentSkills agentSkills = new AgentSkills(skills, "uzzo-scope");
         return AiServices.builder(UzzoScopeAgent.class)
-            .systemMessageProvider(
-                chatMemoryId -> skills.loadSkill("uzz/skills/scope/SKILL.md") + "\n\n" + kb.catalogue()
-            )
-            .toolProvider(kb.toolProvider());
+            .systemMessageProvider(chatMemoryId -> agentSkills.systemMessage())
+            .toolProvider(agentSkills.toolProvider());
     }
 
     public static AiServices<UzzoStoryAgent> StoryAgentBuilder() {
@@ -51,16 +49,14 @@ public class UzzoAgentBuilder {
     }
 
     /**
-     * Same as {@link #StoryAgentBuilder()}, but the skill is loaded through the given
+     * Same as {@link #StoryAgentBuilder()}, but the skills are loaded through the given
      * {@link AgentSystemMessage}, so that a host can change where skills come from.
      */
     public static AiServices<UzzoStoryAgent> StoryAgentBuilder(final AgentSystemMessage skills) {
-        final KbSkill kb = new KbSkill(skills);
+        final AgentSkills agentSkills = new AgentSkills(skills, "uzzo-story");
         return AiServices.builder(UzzoStoryAgent.class)
-            .systemMessageProvider(
-                chatMemoryId -> skills.loadSkill("uzz/skills/story/SKILL.md") + "\n\n" + kb.catalogue()
-            )
-            .toolProvider(kb.toolProvider());
+            .systemMessageProvider(chatMemoryId -> agentSkills.systemMessage())
+            .toolProvider(agentSkills.toolProvider());
     }
 
     public static AiServices<UzzoCodeAgent> CodeAgentBuilder() {
@@ -68,15 +64,13 @@ public class UzzoAgentBuilder {
     }
 
     /**
-     * Same as {@link #CodeAgentBuilder()}, but the skill is loaded through the given
+     * Same as {@link #CodeAgentBuilder()}, but the skills are loaded through the given
      * {@link AgentSystemMessage}, so that a host can change where skills come from.
      */
     public static AiServices<UzzoCodeAgent> CodeAgentBuilder(final AgentSystemMessage skills) {
-        final KbSkill kb = new KbSkill(skills);
+        final AgentSkills agentSkills = new AgentSkills(skills, "uzzo-code");
         return AiServices.builder(UzzoCodeAgent.class)
-            .systemMessageProvider(
-                chatMemoryId -> skills.loadSkill("uzz/skills/code/SKILL.md") + "\n\n" + kb.catalogue()
-            )
-            .toolProvider(kb.toolProvider());
+            .systemMessageProvider(chatMemoryId -> agentSkills.systemMessage())
+            .toolProvider(agentSkills.toolProvider());
     }
 }

@@ -35,12 +35,16 @@ import ste.xtest.llm.DummyChatModelListener;
 import ste.xtest.llm.DummyStreamingChatModel;
 
 /**
- * US-000011 - every agent built by {@link UzzoAgentBuilder} can activate the
- * uzzo-kb skill through the LangChain4j Skills tool mode.
+ * Every agent built by {@link UzzoAgentBuilder} has its primary skill in the
+ * system message and can activate the other workflow skills on demand.
  */
-public class UzzoKbSkillTest {
+public class AgentSkillsTest {
 
     private static final String KB_SKILL = "uzz/skills/kb/SKILL.md";
+    private static final String SCOPE_SKILL = "uzz/skills/scope/SKILL.md";
+    private static final String STORY_SKILL = "uzz/skills/story/SKILL.md";
+    private static final String CODE_SKILL = "uzz/skills/code/SKILL.md";
+    private static final String INIT_SKILL = "uzz/skills/uzzo-init/SKILL.md";
 
     private DummyStreamingChatModel model;
     private DummyChatModelListener listener;
@@ -53,45 +57,78 @@ public class UzzoKbSkillTest {
     }
 
     @Test
-    void scope_agent_lists_the_kb_skill_and_offers_activate_skill() {
+    void scope_agent_lists_supporting_skills_and_offers_activate_skill() {
         invoke(UzzoAgentBuilder.ScopeAgentBuilder().streamingChatModel(model).build()
             ._scope_("Create a REST API for managing user profiles."));
 
         then(systemPrompt()).startsWith("# Skill: Scope");
-        thenKbSkillIsAvailable();
+        thenSupportingSkillsAreAvailable("uzzo-scope");
     }
 
     @Test
-    void story_agent_lists_the_kb_skill_and_offers_activate_skill() {
+    void story_agent_lists_supporting_skills_and_offers_activate_skill() {
         invoke(UzzoAgentBuilder.StoryAgentBuilder().streamingChatModel(model).build()
             ._stories_("Generate stories from the provided scope."));
 
         then(systemPrompt()).startsWith("# Skill: Generate User Stories from Scope");
-        thenKbSkillIsAvailable();
+        thenSupportingSkillsAreAvailable("uzzo-story");
     }
 
     @Test
-    void code_agent_lists_the_kb_skill_and_offers_activate_skill() {
+    void code_agent_lists_supporting_skills_and_offers_activate_skill() {
         invoke(UzzoAgentBuilder.CodeAgentBuilder().streamingChatModel(model).build()
             ._implement_("Implement user story auth/US-000012"));
 
         then(systemPrompt()).startsWith("# Skill: Implement User Story");
-        thenKbSkillIsAvailable();
+        thenSupportingSkillsAreAvailable("uzzo-code");
     }
 
     @Test
     void activating_the_kb_skill_gives_its_body_without_frontmatter_to_the_model() {
-        UzzoAgentBuilder.ScopeAgentBuilder().streamingChatModel(model).build()
-            .scope("Build an app. execute tool activate_skill with arguments: {\"skill_name\": \"uzzo-kb\"}")
-            .onPartialResponse(s -> {})
-            .onCompleteResponse(r -> {})
-            .ignoreErrors()
-            .start();
+        activateScopeSkill("uzzo-kb");
 
         then(toolResult())
             .isEqualTo(new AgentSystemMessage().loadSkill(KB_SKILL))
             .startsWith("# Knowledge Base Management")
             .doesNotContain("name: uzzo-kb");
+    }
+
+    @Test
+    void activating_another_agent_skill_gives_its_body_without_frontmatter_to_the_model() {
+        activateScopeSkill("uzzo-story");
+
+        then(toolResult())
+            .isEqualTo(new AgentSystemMessage().loadSkill(STORY_SKILL))
+            .startsWith("# Skill: Generate User Stories from Scope")
+            .doesNotContain("name: uzzo-story");
+    }
+
+    @Test
+    void activating_the_code_skill_gives_its_body_without_frontmatter_to_the_model() {
+        activateScopeSkill("uzzo-code");
+
+        then(toolResult())
+            .isEqualTo(new AgentSystemMessage().loadSkill(CODE_SKILL))
+            .startsWith("# Skill: Implement User Story")
+            .doesNotContain("name: uzzo-code");
+    }
+
+    @Test
+    void activating_the_init_skill_gives_its_body_without_frontmatter_to_the_model() {
+        activateScopeSkill("uzzo-init");
+
+        then(toolResult())
+            .isEqualTo(new AgentSystemMessage().loadSkill(INIT_SKILL))
+            .startsWith("# Skill: Initialize a Uzzo Knowledge Base")
+            .doesNotContain("name: uzzo-init");
+    }
+
+    @Test
+    void the_primary_skill_is_not_also_listed_as_a_supporting_skill() {
+        invoke(UzzoAgentBuilder.ScopeAgentBuilder().streamingChatModel(model).build()
+            ._scope_("Create a REST API."));
+
+        then(systemPrompt()).doesNotContain("<name>uzzo-scope</name>");
     }
 
     @Test
@@ -146,11 +183,26 @@ public class UzzoKbSkillTest {
             .toList();
     }
 
-    private void thenKbSkillIsAvailable() {
-        then(systemPrompt())
+    private void thenSupportingSkillsAreAvailable(final String primarySkill) {
+        final String prompt = systemPrompt();
+        then(prompt)
             .contains("<available_skills>")
-            .contains("<name>uzzo-kb</name>");
+            .doesNotContain("<name>" + primarySkill + "</name>");
+        for (final String skillName : List.of("uzzo-kb", "uzzo-scope", "uzzo-story", "uzzo-code", "uzzo-init")) {
+            if (!skillName.equals(primarySkill)) {
+                then(prompt).contains("<name>" + skillName + "</name>");
+            }
+        }
         then(toolNames()).contains("activate_skill");
+    }
+
+    private void activateScopeSkill(final String skillName) {
+        UzzoAgentBuilder.ScopeAgentBuilder().streamingChatModel(model).build()
+            .scope("Build an app. execute tool activate_skill with arguments: {\"skill_name\": \"" + skillName + "\"}")
+            .onPartialResponse(s -> {})
+            .onCompleteResponse(r -> {})
+            .ignoreErrors()
+            .start();
     }
 
     private String toolResult() {
