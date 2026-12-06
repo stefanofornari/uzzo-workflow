@@ -2,36 +2,39 @@
 name: uzzo-scope
 description: Scope a new feature or review an existing scope from a description or high-level requirements; interactively ask clarifying questions, fix in/out boundaries, and write a standard scope.md.
 metadata:
-    version: "202612"
+    version: "20261206"
 ---
-
 # Skill: Scope a new or existing feature for a Uzzo driven project
 
 Turn a description, a rough idea or a list of high-level requirements into a precise scope: what is delivered now, what is explicitly not, and the decisions taken to get there. Also use it to review an existing scope or a proposed change to it (gaps, contradictions, overlap, ambiguities). The output is a `scope.md` the user can later turn into user stories.
 
 Use it when the user asks to scope, review the scope of, or refine the boundaries of an application, feature, domain or change. It does not write user stories or code.
-Use skill `uzzo-kb` to learn how to structure project information and Uzzo KB articles. Stick to uzzo-kb instructions to write/update content.
+
+## Mandatory Knowledge Base Precondition
+
+- **Activate `uzzo-kb` first:** Before reading, searching for, or writing any Uzzo knowledge base files (`scope.md`, `index.md`, `users.md`, or reference docs), you **MUST** activate the `uzzo-kb` skill to verify the directory structure (`uzz/stories/`, `uzz/project/`, `uzz/library/`) and authoring standards.
+- **No blind root-path guessing:** Never assume Uzzo project or scope files reside in the project root when an `uzz/` directory exists. Always resolve paths according to `uzzo-kb` rules.
 
 ## Modes
 
 - **Scope** (default): the input is a description, a policy question or high-level requirements. Produce a new scope.
-- **Review**: the input is an existing scope.md, a story, or a change request against one. Produce findings and, if the user agrees, an updated scope.
+- **Review**: the input is an existing `scope.md`, a story, or a change request against one. Produce findings and, if the user agrees, an updated scope.
 
 If unclear which one applies, ask the user.
 
 ## Pipeline
 
 ### 1. Read before asking
-1.1. Look at what already exists:
-     - if Uzzo KB is already in place:
-       - the main scope file and referenced scopes
-       - the stories index,
-       - the project reference docs (coding standard, development framework).
-     - if Uzzo KB is not in place:
-       - REAME.md
+1.1. Verify whether an `uzz/` knowledge base exists:
+     - **If Uzzo KB is in place** (ensure `uzzo-kb` is activated to resolve exact KB paths):
+       - the main scope file and any referenced domain scopes (under `uzz/stories/`)
+       - the stories index (`uzz/stories/index.md`)
+       - the project reference docs (`uzz/project/` — coding standard, development framework, overview).
+     - **If Uzzo KB is not in place**:
+       - `README.md`
        - project build file
        - source files
- 1.2. Note what the request overlaps with, depends on, or contradicts. Never ask something the project already answers. Do not duplicate existing stories or capabilities: reference them.
+1.2. Note what the request overlaps with, depends on, or contradicts. Never ask something the project already answers. Do not duplicate existing stories or capabilities: reference them.
 
 ### 2. Clarify (at most 3 questions at a time)
 - Ask only about what changes the scope: who triggers it, where the data comes from, what is explicitly excluded, defaults and limits, failure behaviour, platform assumptions.
@@ -43,8 +46,8 @@ If unclear which one applies, ask the user.
 
 ### 3. Decide the boundaries
 Partition all discussed capabilities into two mutually exclusive groups:
-- In-Scope Capabilities: Features, platforms, and behaviors that MUST be delivered in the current implementation cycle.
-- Out-of-Scope / Future Enhancements: Features explicitly deferred, nice-to-haves, or ideas that will cause scope creep. Treat anything not explicitly listed as in-scope as out-of-scope by default.
+- **In-Scope Capabilities**: Features, platforms, and behaviors that MUST be delivered in the current implementation cycle.
+- **Out-of-Scope / Future Enhancements**: Features explicitly deferred, nice-to-haves, or ideas that will cause scope creep. Treat anything not explicitly listed as in-scope as out-of-scope by default.
 
 ### 4. Review checks (always, and the whole job in Review mode)
 - **Gaps**: a flow with no failure behaviour, no default, no limit, or no owner.
@@ -55,12 +58,12 @@ Partition all discussed capabilities into two mutually exclusive groups:
 Report findings briefly, most important first, with a suggested fix for each.
 
 ### 5. Write the scope
-- Save the scope file accordingly to the Uzzo KB structure
-- If scope is still generic or the project is small, just update the main scope.md
-- If the scpe activity is about a portion of the project where more domains are clearly identifiable, write/update `scope.md` in the domain folder, referenced from the main scope file).
+- Save the scope file strictly according to the `uzzo-kb` directory structure and rules.
+- If scope is still generic or the project is small, update the main `scope.md` under `uzz/stories/`.
+- If the scope activity is about a portion of the project where multiple domains are clearly identifiable, write/update `scope.md` inside the domain folder (`uzz/stories/<domain>/scope.md`), referenced from the main scope file.
 - Follow exactly this template:
 
-```
+```markdown
 # Project Name: <name> (and domain, if it is a domain scope)
 **Version:** <e.g. 0.1.0>
 
@@ -87,7 +90,7 @@ Report findings briefly, most important first, with a suggested fix for each.
 * ...
 ```
 
-- If the user has not asked for the file yet, show the scope in the reply and offer to save it. Update the main scope file with a link to a new domain scope.
+- If the user has not asked for the file yet, show the scope in the reply and offer to save it. Update the main scope file with a link to any new domain scope.
 
 ### 6. Close
 Say in a few lines what was decided and what stays out. Offer the next step (turning the scope into user stories) without starting it.
