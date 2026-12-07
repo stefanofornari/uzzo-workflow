@@ -37,7 +37,7 @@ shipped separately by the `uzzo-workflow-kb` artifact.
 ### KB Structure
 
 The KB consists of Markdown articles organized into four primary top-level
-directories:
+content directories:
 
 | Directory | Purpose |
 |-----------|---------|
@@ -48,12 +48,15 @@ directories:
 
 #### Key Rules
 
-- **No root files**: All articles must reside within the four directories above
+- **Four content directories**: All articles must reside within the four
+  directories above
+- **Version metadata**: Root-level `version.md` is reserved for the shipped KB
+  version; it is metadata, not an article
 - **Subdirectories**: Categorize articles into nested folders as appropriate
 - **Full relative paths**: Reference articles by complete path
   (e.g., `stories/authentication/US101-dark-mode.md`)
 - **Keywords section**: Every article MUST end with a `### Keywords` section
-  containing search/categorization tags
+  containing search/categorization tags; this does not apply to `version.md`
 
 ### User Stories in the KB
 

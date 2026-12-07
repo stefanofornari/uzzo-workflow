@@ -11,7 +11,7 @@ and reusable skills/agents to move from intent to scoped, testable work.
    and **code** (implementation of stories), all backed by agents and skills.
 2. **Uzzo Knowledge Base** - a shared Markdown repository (`library/`,
    `project/`, `skills/`, `stories/`) that keeps project context durable and
-   reviewable.
+   reviewable, with root `version.md` metadata for the shipped KB version.
 3. **Skills & agents** - reusable workflow skills and LangChain4j agents that
    operate on the knowledge base.
 

@@ -20,6 +20,8 @@ dependencies.
 
 All content is available as classpath resources under `/uzz/`:
 
+- `uzz/version.md` - knowledge base version, taken from this module's Maven
+  version at package time
 - `uzz/skills/` - Uzzo workflow skills (reusable agent instructions)
 - `uzz/skills/kb/` - knowledge base skill and references
 - `uzz/skills/uzzo-init/` - initialization templates and profiles

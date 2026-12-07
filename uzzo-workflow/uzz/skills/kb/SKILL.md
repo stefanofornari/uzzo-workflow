@@ -11,7 +11,8 @@ Standard instructions and guidelines for structuring, organizing, and writing ma
 
 ## Knowledge Base Structure
 
-The knowledge base consists of articles written in Markdown, organized into four primary top-level directories:
+The knowledge base consists of articles written in Markdown, organized into four
+primary top-level content directories:
 
 - **`library/`**: General reference information, development practices, programming language guides, frameworks, and standard definitions.
 - **`project/`**: Project-specific information such as name, version, summary, team roles/people, timeline, online repositories, and architectural overviews.
@@ -20,10 +21,16 @@ The knowledge base consists of articles written in Markdown, organized into four
 
 ### File & Path Rules
 
-- **No direct root files**: Do not place articles directly under the root folder. All articles must reside within `library/`, `project/`, `stories/`, or their subdirectories.
+- **Four content directories**: Store articles under `library/`, `project/`, `skills/`, or `stories/`; do not place articles directly under the root.
+- **Version metadata exception**: The root-level `version.md` is reserved for the
+  knowledge base distribution version. It is generated from the
+  `uzzo-workflow-kb` Maven artifact version and is metadata, not an article. Do
+  not create other root-level files.
 - **Subdirectories**: Categorize articles into nested subdirectories under the main folders as appropriate.
 - **Full Relative Path References**: Identify and reference articles by their complete relative path (e.g., `stories/auth/US-000101/US-000101.md`).
-- **Keywords Requirement**: Every knowledge base article MUST conclude with a `### Keywords` section containing relevant search and categorization tags.
+- **Keywords Requirement**: Every knowledge base article MUST conclude with a
+  `### Keywords` section containing relevant search and categorization tags.
+  This does not apply to `version.md`, which is metadata.
 
 ---
 
@@ -39,3 +46,9 @@ For the complete template, field specifications, INVEST principles, identifier f
 
 The overall scope of the project or of a domain is summarized in a `scope.md` document under `stories/` or the domain's folder.
 Unlike `index.md`, which is a structured table of stories, `scope.md` is a descriptive narrative that summarizes the user stories contained in the folder. Its goal is to serve as a first read that gives enough context to understand the domain without having to open each individual story file.
+
+## Knowledge Base Version
+
+When asked for the knowledge base version, read `uzz/version.md` and report its
+version. This is the version of the shipped knowledge base content, not the
+version of the user's project.

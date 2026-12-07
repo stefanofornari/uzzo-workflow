@@ -30,7 +30,7 @@ Most projects scatter their context across tickets, documents, chat messages, an
 
 The knowledge base is the shared context that connects the workflow's actions. Scope records the capabilities and boundaries of the system. User stories express the value to be delivered in manageable increments. Supporting library references, metadata, and reusable skills provide further context to both people and agents. As the understanding of a project changes, the knowledge base can evolve with it.
 
-The KB is organized into four top-level directories—`library/`, `project/`, `skills/`, and `stories/`—with conventions designed to keep it navigable and consistent: no root files, nested categorization, full relative paths, and a `### Keywords` section on every article. User stories follow a consistent template and are tracked in an `index.md`, while each domain carries a narrative `scope.md`.
+The KB is organized into four top-level content directories—`library/`, `project/`, `skills/`, and `stories/`—with conventions designed to keep it navigable and consistent: nested categorization, full relative paths, and a `### Keywords` section on every article. The root-level `version.md` is reserved for the shipped KB version and is metadata, not an article. User stories follow a consistent template and are tracked in an `index.md`, while each domain carries a narrative `scope.md`.
 
 Because the content is plain Markdown, it can be reviewed, versioned, diffed, and consumed by a wide range of tools. The knowledge base is therefore not tied to a single interface or runtime. It can remain useful as the surrounding tools evolve.
 

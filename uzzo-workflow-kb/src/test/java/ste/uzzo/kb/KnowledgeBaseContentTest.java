@@ -18,6 +18,8 @@ package ste.uzzo.kb;
  */
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -35,6 +37,17 @@ public class KnowledgeBaseContentTest {
     public void content_is_available_as_classpath_resources() {
         then(getClass().getResource("/uzz/skills/kb/SKILL.md")).isNotNull();
         then(getClass().getResource("/uzz/skills/kb/references/user_story.md")).isNotNull();
+        then(getClass().getResource("/uzz/version.md")).isNotNull();
+    }
+
+    @Test
+    public void knowledge_base_version_is_filtered_from_the_module_pom() throws IOException {
+        try (InputStream versionResource = getClass().getResourceAsStream("/uzz/version.md")) {
+            then(versionResource).isNotNull();
+            then(new String(versionResource.readAllBytes(), StandardCharsets.UTF_8))
+                .contains("**Version**: " + System.getProperty("uzzo.workflow.kb.version"))
+                .doesNotContain("${project.version}");
+        }
     }
 
     @Test

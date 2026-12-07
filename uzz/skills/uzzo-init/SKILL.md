@@ -28,8 +28,10 @@ happen, not specific tool names.
    populate a file only when it is missing or empty.
 2. **Target root** — default to `uzz/` at the project root. If the user names a
    different root, use it, but keep the internal four-directory layout unchanged.
-3. **No root articles** — never place a `.md` file directly under the knowledge
-   base root. Articles belong under `library/`, `project/`, or `stories/`;
+3. **Root metadata exception** — never place articles directly under the
+   knowledge base root. The sole permitted root-level Markdown file is
+   `version.md`, which records the shipped KB version; do not create or replace
+   it manually. Articles belong under `library/`, `project/`, or `stories/`;
    skill instructions belong under `skills/`.
 4. **No invented facts** — use only project facts supplied by the user or
    already present in the repository. Keep unknown values as bracketed
@@ -119,6 +121,13 @@ with facts established in Step 1:
 If a file already exists, skip it. If it exists but is empty, populate it from
 the template. Every seeded article must end with `### Keywords`.
 
+### Seed the KB Version Marker
+
+Copy the canonical `uzz/version.md` resource into `<root>/version.md` when it
+is available from the `uzzo-workflow-kb` distribution. Copy it verbatim, only
+if the target does not already exist. Do not infer the KB version from the
+project's own version or edit the marker manually.
+
 ### Step 4: Seed the Stories Articles
 
 Create these files from `references/templates.md`:
@@ -170,11 +179,12 @@ copied, the knowledge base is incomplete.
 
 Verify before reporting:
 
-- The target root contains exactly the four required directories (plus hidden
-  entries such as `.gitkeep`); report any unexpected entries without deleting
-  them.
+- The target root contains the four required directories and may contain
+  `version.md` (plus hidden entries such as `.gitkeep`); report other unexpected
+  entries without deleting them.
 - Every empty leaf directory contains a `.gitkeep`.
-- No `.md` file sits directly under the target root.
+- No `.md` file sits directly under the target root except `version.md`.
+- If `version.md` exists, preserve it verbatim and do not add a Keywords section.
 - Every seeded article under `library/`, `project/`, and `stories/` ends with
   `### Keywords`.
 - Every directory under `skills/` contains a `SKILL.md`, and

@@ -8,7 +8,8 @@
 > template links (`uzz/project/...`) to match the actual root path.
 >
 > Every article template ends with `### Keywords`, as required by the Knowledge
-> Base Management skill. These are seeds only: the `kb`, `scope`, `story`, and
+> Base Management skill. The root-level `version.md` is generated metadata, not
+> an article, and does not use this section. These are seeds only: the `kb`, `scope`, `story`, and
 > `code` skills remain authoritative whenever their guidance differs.
 >
 > Add an empty `.gitkeep` to each empty leaf directory (typically `library/`)
