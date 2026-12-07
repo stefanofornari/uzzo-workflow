@@ -52,7 +52,7 @@ mvn test
 Publishes `uzzo-workflow` and `uzzo-workflow-kb`:
 
 ```bash
-mvn release:prepare release:perform
+mvn release:prepare release:perform -Prelease
 ```
 
 ## License
