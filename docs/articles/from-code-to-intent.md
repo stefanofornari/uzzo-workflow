@@ -1,3 +1,10 @@
+---
+title: From Code to Intent
+layout: default
+nav_order: 1
+parent: Articles and Posts
+---
+
 # From Code to Intent: A User Story-Driven Workflow for AI Software Development
 
 For most of software engineering's history, the bottleneck was never the idea. It was the translation. A product owner had a vision, an engineer had a keyboard, and between the two sat months of specifications, misunderstandings, and rework. Then the engineer wrote code, and the code became the truth.
@@ -30,9 +37,9 @@ Most projects scatter their context across tickets, documents, chat messages, an
 
 The knowledge base is the shared context that connects the workflow's actions. Scope records the capabilities and boundaries of the system. User stories express the value to be delivered in manageable increments. Supporting library references, metadata, and reusable skills provide further context to both people and agents. As the understanding of a project changes, the knowledge base can evolve with it.
 
-The KB is organized into four top-level content directories—`library/`, `project/`, `skills/`, and `stories/`—with conventions designed to keep it navigable and consistent: nested categorization, full relative paths, and a `### Keywords` section on every article. The root-level `version.md` is reserved for the shipped KB version and is metadata, not an article. User stories follow a consistent template and are tracked in an `index.md`, while each domain carries a narrative `scope.md`.
+The KB is organized into four top-level content directories—`library/`, `project/`, `skills/`, and `stories/`—with conventions designed to keep it navigable and consistent: nested categorization, full relative paths, and a `### Keywords` section on every article. The root-level `version.md` is reserved for the shipped KB version and is metadata, not an article. User stories follow a consistent template and are tracked in an `index.md`, while each domain carries a narrative `scope.md`. See [Knowledge Base](../knowledge-base) for the details.
 
-Because the content is plain Markdown, it can be reviewed, versioned, diffed, and consumed by a wide range of tools. The knowledge base is therefore not tied to a single interface or runtime. It can remain useful as the surrounding tools evolve.
+Because the content is plain MarkDown, it can be reviewed, versioned, diffed, and consumed by a wide range of tools. The knowledge base is therefore not tied to a single interface or runtime. It can remain useful as the surrounding tools evolve.
 
 That content is also shipped as a lean artifact, `uzzo-workflow-kb`, with no compile or runtime dependencies. A product engineer, a NetBeans plugin, or a CI pipeline can initialize a knowledge base from a known resource such as `/uzz/skills/kb/SKILL.md` without bringing in the agent stack. The content evolves with the workflow, not with each consumer.
 
@@ -73,5 +80,3 @@ To explore or integrate Uzzo Workflow into a development lifecycle, the followin
   - [**uzzo-workflow-kb**](https://github.com/stefanofornari/uzzo-workflow/tree/main/uzzo-workflow-kb): A lightweight, standalone artifact containing the core skills, templates, and conventions for the Uzzo Knowledge Base. It has no compile or runtime dependencies, making it easy to embed into an editor or workflow tool.
   - [**uzzo-workflow**](https://github.com/stefanofornari/uzzo-workflow/tree/main/uzzo-workflow): The primary Java engine module, containing the agents, LangChain4j integrations, scoping logic, and execution runtime.
 - [**nb-uzzo-workflow**](https://github.com/stefanofornari/nb-uzzo-workflow): The Apache NetBeans plugin integration for Uzzo Workflow. It brings interactive scoping, knowledge-base navigation, and agentic assistant features directly into the NetBeans IDE.
-
-

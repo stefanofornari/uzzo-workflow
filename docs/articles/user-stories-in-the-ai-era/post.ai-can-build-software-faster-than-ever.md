@@ -1,8 +1,8 @@
 ---
-title: "AI Can Build Software Faster Than Ever"
+title: "Post"
 layout: default
-nav_order: 1
-parent: "User Stories in the AI Era"
+nav_order: 2
+parent: "Uzzo Workflow: Why User Stories?"
 ---
 
 **AI can build software faster than ever. But are we building the right software? Is it sustainable?**

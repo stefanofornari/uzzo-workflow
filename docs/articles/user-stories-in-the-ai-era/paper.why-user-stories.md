@@ -2,7 +2,8 @@
 title: "Uzzo Workflow: Why User Stories?"
 layout: default
 nav_order: 3
-parent: "User Stories in the AI Era"
+parent: Articles and Posts
+has_children: true
 ---
 
 # Uzzo Workflow: Why User Stories?

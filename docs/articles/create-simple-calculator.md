@@ -1,3 +1,10 @@
+---
+title: Create a Simple Calculator App
+layout: default
+nav_order: 2
+parent: Articles and Posts
+---
+
 # Create a simple calculator app
 
 This article follows a small calculator project from an initial idea to a
@@ -257,7 +264,7 @@ stories. It suggested "Calculator user," but I chose the simpler role "User":
 
 
 > Copilot needs information.
-> The story standard requires each story’s actor to be listed in `uzz/stories/users.md`, but that file still contains only placeholders. Who should the stories be written for? Recommended: **Calculator user** — someone entering expressions to calculate. I’ll add your chosen actor to `users.md` before generating the stories.
+> The story standard requires each story's actor to be listed in `uzz/stories/users.md`, but that file still contains only placeholders. Who should the stories be written for? Recommended: **Calculator user** — someone entering expressions to calculate. I'll add your chosen actor to `users.md` before generating the stories.
 >
 > Story actor
 > Choose the role to use in each AS A clause. You can accept the recommendation or provide another role.
@@ -292,7 +299,6 @@ index of all the user stories:
 - stories
 - index
 - backlog
-
 ```
 
 Two domains seemed excessive for this small application. Reviewing the stories
@@ -450,7 +456,6 @@ reader. The resulting index was:
 - stories
 - index
 - backlog
-
 ```
 
 The calculator stories are complete in this walkthrough, but the three

@@ -1,8 +1,8 @@
 ---
-title: "User Stories in the AI Era: The Missing Link"
+title: "LinkedIn Article"
 layout: default
-nav_order: 2
-parent: "User Stories in the AI Era"
+nav_order: 1
+parent: "Uzzo Workflow: Why User Stories?"
 ---
 
 # User Stories in the AI Era: The Missing Link Between Human Intent and AI Execution
