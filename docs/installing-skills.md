@@ -1,7 +1,7 @@
 ---
 title: Installing Skills
 layout: default
-nav_order: 5
+nav_order: 6
 ---
 
 # Installing Uzzo skills in AI coding tools
