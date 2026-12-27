@@ -3,6 +3,7 @@ title: "Post"
 layout: default
 nav_order: 2
 parent: "Uzzo Workflow: Why User Stories?"
+grand_parent: Articles and Posts
 ---
 
 **AI can build software faster than ever. But are we building the right software? Is it sustainable?**

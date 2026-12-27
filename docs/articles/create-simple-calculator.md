@@ -3,6 +3,7 @@ title: Create a Simple Calculator App
 layout: default
 nav_order: 2
 parent: Articles and Posts
+has_children: true
 ---
 
 # Create a simple calculator app

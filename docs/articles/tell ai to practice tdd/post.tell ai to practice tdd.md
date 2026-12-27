@@ -1,3 +1,11 @@
+---
+title: "Post"
+layout: default
+nav_order: 2
+parent: "Tell AI to Practice TDD"
+grand_parent: Articles and Posts
+---
+
 How many times have we over-engineered a feature because we went a little off-road? 😅
 
 Now imagine giving that same task to an LLM.

@@ -1,3 +1,11 @@
+---
+title: "Post"
+layout: default
+nav_order: 1
+parent: Create a Simple Calculator App
+grand_parent: Articles and Posts
+---
+
 Building software isn’t a straight line—especially when new ideas and edge cases
 show up mid-flight. This hasn't changed in the era of AI generated applications.
 

@@ -1,3 +1,11 @@
+---
+title: "Tell AI to Practice TDD"
+layout: default
+nav_order: 4
+parent: Articles and Posts
+has_children: true
+---
+
 # Don't Tell AI to Write Good Quality Code. Tell It to Practice TDD.
 
 How many times have we started working on a specific feature, only to realize afterwards that we had spent twice as much time as expected because we had inadvertently gone off-road? We built something nice, perhaps even something useful, but not something the feature actually required.

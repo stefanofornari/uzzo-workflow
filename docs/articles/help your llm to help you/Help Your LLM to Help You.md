@@ -1,3 +1,10 @@
+---
+title: "Help Your LLM to Help You"
+layout: default
+nav_order: 5
+parent: Articles and Posts
+---
+
 # Help Your LLM to Help You: Turning AI Mistakes Into Better Skills
 
 We’ve all had that moment with an AI agent: you give it a clear task, you’ve already provided the tools and documentation it needs, and it still stumbles on step one—hallucinating a missing file, ignoring a guideline, or taking the longest possible detour.

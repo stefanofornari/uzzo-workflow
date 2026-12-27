@@ -1,3 +1,11 @@
+---
+title: "Why Scope If We Have Stories?"
+layout: default
+nav_order: 6
+parent: Articles and Posts
+has_children: true
+---
+
 # Uzzo Workflow Is User-Story-Centric: What Is Scoping For?
 
 If User Stories are the building blocks of an application, and they describe what users need and the value they expect to receive, why do we need a separate scoping activity?

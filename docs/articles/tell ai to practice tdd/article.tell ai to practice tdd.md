@@ -1,3 +1,11 @@
+---
+title: "LinkedIn Article"
+layout: default
+nav_order: 1
+parent: "Tell AI to Practice TDD"
+grand_parent: Articles and Posts
+---
+
 # Don't Tell AI to Write Good Quality Code. Tell It to Practice TDD.
 
 How many times have we started working on a feature, only to spend twice as much time as expected because we went off-road? We anticipated future requirements, introduced unnecessary abstractions, or improved things that weren't part of the original request.

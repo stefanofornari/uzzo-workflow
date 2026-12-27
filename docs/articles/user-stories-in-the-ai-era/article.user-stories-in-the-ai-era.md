@@ -3,6 +3,7 @@ title: "LinkedIn Article"
 layout: default
 nav_order: 1
 parent: "Uzzo Workflow: Why User Stories?"
+grand_parent: Articles and Posts
 ---
 
 # User Stories in the AI Era: The Missing Link Between Human Intent and AI Execution
