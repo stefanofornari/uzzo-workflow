@@ -151,10 +151,6 @@
 
 [High-level description of the system or feature, followed by a breakdown of its main functional domains.]
 
-Functional domains:
-- **[DOMAIN NAME]**: [What this domain is responsible for]
-- **[DOMAIN NAME]**: [What this domain is responsible for]
-
 ## In-Scope Capabilities
 
 * **[DOMAIN NAME]**:
@@ -171,7 +167,6 @@ Functional domains:
 * **Development Toolchain**: [e.g. Java 21 + Maven, Node.js + TypeScript]
 * **Target Systems/Platforms**: [e.g. Linux desktop, Web, Spring Boot backend, iOS]
 * **Project Reference Docs**:
-  - Project Overview: `uzz/project/overview.md`
   - Coding Standard: `uzz/project/coding_standard.md`
   - Development Framework: `uzz/project/development_framework.md`
 
@@ -228,14 +223,14 @@ _No stories yet. Domain sections are added when user stories are generated._
 ## 7. Workflow Skill Stub
 
 Use only when the canonical `kb`, `scope`, `story`, or `code` skill cannot be
-copied from a local bundle or fetched from upstream. Create it at
-`skills/<name>/SKILL.md`, mark the run as incomplete, and tell the user which
-skills are stubs.
+copied from a local bundle or fetched from upstream. (`uzzo-init` itself is the
+running skill and is never stubbed.) Create it at `skills/<name>/SKILL.md`, mark
+the run as incomplete, and tell the user which skills are stubs.
 
 ```markdown
 ---
-name: [SKILL NAME]
-description: [When this skill should be used.]
+name: "[SKILL NAME]"
+description: "[When this skill should be used.]"
 metadata:
   version: "[YYYYMMDD]"
 ---

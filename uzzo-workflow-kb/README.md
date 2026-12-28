@@ -12,7 +12,7 @@ dependencies.
 <dependency>
     <groupId>com.github.stefanofornari</groupId>
     <artifactId>uzzo-workflow-kb</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.3-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -23,8 +23,11 @@ All content is available as classpath resources under `/uzz/`:
 - `uzz/version.md` - knowledge base version, taken from this module's Maven
   version at package time
 - `uzz/skills/` - Uzzo workflow skills (reusable agent instructions)
-- `uzz/skills/kb/` - knowledge base skill and references
-- `uzz/skills/uzzo-init/` - initialization templates and profiles
+- `uzz/skills/kb/` - knowledge base skill and references (`references/user_story.md`, `references/search.md`)
+- `uzz/skills/scope/` - scope authoring skill
+- `uzz/skills/story/` - user-story generation skill
+- `uzz/skills/code/` - story implementation (TDD) skill
+- `uzz/skills/uzzo-init/` - initialization skill and seed templates (`references/templates.md`)
 
 The sources live in this module under `src/main/resources/uzz/`, so the module
 is self-contained and can be built independently of the parent repository.

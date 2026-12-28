@@ -2,7 +2,7 @@
 name: uzzo-scope
 description: Scope a new feature or review an existing scope from a description or high-level requirements; interactively ask clarifying questions, fix in/out boundaries, and write a standard scope.md.
 metadata:
-    version: "20261206"
+    version: "20261228"
 ---
 # Skill: Scope a new or existing feature for a Uzzo driven project
 
@@ -12,8 +12,9 @@ Use it when the user asks to scope, review the scope of, or refine the boundarie
 
 ## Mandatory Knowledge Base Precondition
 
-- **Activate `uzzo-kb` first:** Before reading, searching for, or writing any Uzzo knowledge base files (`scope.md`, `index.md`, `users.md`, or reference docs), you **MUST** activate the `uzzo-kb` skill to verify the directory structure (`uzz/stories/`, `uzz/project/`, `uzz/library/`) and authoring standards.
-- **No blind root-path guessing:** Never assume Uzzo project or scope files reside in the project root when an `uzz/` directory exists. Always resolve paths according to `uzzo-kb` rules.
+- **Activate `uzzo-kb` first:** Before reading, searching for, or writing any Uzzo knowledge base files (`scope.md`, `index.md`, `users.md`, or reference docs), you **MUST** activate the `uzzo-kb` skill to verify the directory structure (`uzz/library/`, `uzz/project/`, `uzz/skills/`, `uzz/stories/`) and authoring standards.
+- **No blind root-path guessing:** Never assume Uzzo project or scope files reside in the project root when a `uzz/` directory exists. Always resolve paths according to `uzzo-kb` rules.
+- **Follow `uzzo-kb`'s search guidance:** To minimize reads, prefer direct path access over searching, use semantic search/mapping (`RepoMap`, `Search`, `FetchSnippet`, `Outline`) for concepts and high-level layout when available, and fall back to standard file tools when not, follow `uzzo-kb`'s `references/search.md`.
 
 ## Modes
 
@@ -26,14 +27,16 @@ If unclear which one applies, ask the user.
 
 ### 1. Read before asking
 1.1. Verify whether an `uzz/` knowledge base exists:
-     - **If Uzzo KB is in place** (ensure `uzzo-kb` is activated to resolve exact KB paths):
-       - the main scope file and any referenced domain scopes (under `uzz/stories/`)
-       - the stories index (`uzz/stories/index.md`)
-       - the project reference docs (`uzz/project/` — coding standard, development framework, overview).
+     - **If Uzzo KB is in place** (with `uzzo-kb` active):
+       - **Read known files directly** (do not search for them):
+         - the main scope file (`uzz/stories/scope.md`) and any explicitly referenced domain scope (`uzz/stories/<domain>/scope.md`)
+         - the stories index (`uzz/stories/index.md`)
+       - **Map and search instead of reading everything**:
+         - use `RepoMap` on `uzz/project/` and `uzz/stories/` (or list directories / read `index.md` if unavailable) to see existing reference docs and domain scopes without opening every file
+         - use `Search` + `FetchSnippet` (or keyword grep if unavailable) for concepts in the request to find overlapping stories, capabilities, or constraints in `uzz/project/` and `uzz/stories/`.
      - **If Uzzo KB is not in place**:
-       - `README.md`
-       - project build file
-       - source files
+       - Read `README.md` and the project build file directly.
+       - Use `RepoMap` (if available) or a directory listing to understand source layout; use `Outline` or targeted reads rather than reading all source files in full.
 1.2. Note what the request overlaps with, depends on, or contradicts. Never ask something the project already answers. Do not duplicate existing stories or capabilities: reference them.
 
 ### 2. Clarify (at most 3 questions at a time)
@@ -50,6 +53,7 @@ Partition all discussed capabilities into two mutually exclusive groups:
 - **Out-of-Scope / Future Enhancements**: Features explicitly deferred, nice-to-haves, or ideas that will cause scope creep. Treat anything not explicitly listed as in-scope as out-of-scope by default.
 
 ### 4. Review checks (always, and the whole job in Review mode)
+Use targeted `Search`/`FetchSnippet` (or `Outline` for referenced code) when checking against existing docs and stories instead of bulk-reading files.
 - **Gaps**: a flow with no failure behaviour, no default, no limit, or no owner.
 - **Contradictions**: with the existing scope, existing stories or the reference docs.
 - **Overlap**: capabilities already covered elsewhere; point to them instead of repeating.
@@ -86,11 +90,12 @@ Report findings briefly, most important first, with a suggested fix for each.
   - Development Framework: `<path or link>`
 
 ### Keywords
-* keyword1
-* ...
+- keyword1
+- ...
 ```
 
 - If the user has not asked for the file yet, show the scope in the reply and offer to save it. Update the main scope file with a link to any new domain scope.
+- **Post-edit sync (when search tools are available):** After saving or updating `scope.md` (and the main scope link, if modified), follow `uzzo-kb`'s post-edit sync (`IndexFile` on each changed path, and `AddSummary` for a new or substantially revised scope).
 
 ### 6. Close
 Say in a few lines what was decided and what stays out. Offer the next step (turning the scope into user stories) without starting it.
