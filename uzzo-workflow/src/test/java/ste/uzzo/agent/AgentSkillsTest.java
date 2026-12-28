@@ -62,6 +62,10 @@ public class AgentSkillsTest {
             ._scope_("Create a REST API for managing user profiles."));
 
         then(systemPrompt()).startsWith("# Skill: Scope");
+        then(systemPrompt())
+            .contains("users.md for persona/actor mapping")
+            .doesNotContain("optional users.md")
+            .contains("(especially one produced by uzzo-story)");
         thenSupportingSkillsAreAvailable("uzzo-scope");
     }
 

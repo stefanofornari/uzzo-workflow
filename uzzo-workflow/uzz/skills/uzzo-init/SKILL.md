@@ -2,7 +2,7 @@
 name: uzzo-init
 description: Initializes a Uzzo knowledge base by creating the uzz/ directory tree (library, project, skills, stories) and seeding its core articles and workflow skills. Use when starting a new project with Uzzo Workflow, when the user asks to set up, scaffold, initialize, or repair the uzz knowledge base, or when the uzz/ folder is missing or incomplete.
 metadata:
-  version: "20261028"
+  version: "20261228"
 ---
 
 # Skill: Initialize a Uzzo Knowledge Base
@@ -43,7 +43,9 @@ happen, not specific tool names.
 6. **Canonical skills are copied, not rewritten** — never paraphrase or
    regenerate the `kb`, `scope`, `story`, `code`, or `uzzo-init` skills from
    memory. Copy the canonical files when available; otherwise create the
-   clearly-marked stubs defined in the templates reference.
+   clearly-marked stubs defined in the templates reference. The running
+   `uzzo-init` skill itself is copied from its own location and is never
+   stubbed.
 7. **One story per file** — do not create placeholder story files. A new
    `stories/` starts with only `scope.md`, `users.md`, and `index.md`; domain
    folders and `[US-ID]` folders are created later by the story skill.
@@ -51,7 +53,9 @@ happen, not specific tool names.
    until real stories exist. Never seed fake domains, story IDs, or statuses.
 9. **Conflicts stop the run** — if completing the structure would require
    changing existing content, stop, report the conflicting paths, and ask the
-   user how to proceed. Do not "fix" an existing article unasked.
+   user how to proceed. Do not "fix" an existing article unasked. Differing
+   existing skill files are not a blocking conflict: report them and leave them
+   untouched per Step 5, since no change is required.
 
 ---
 
@@ -150,6 +154,7 @@ Copy the canonical skill directories into `<root>/skills/`, preserving any
 ```
 skills/kb/SKILL.md
 skills/kb/references/user_story.md
+skills/kb/references/search.md
 skills/scope/SKILL.md
 skills/story/SKILL.md
 skills/code/SKILL.md
@@ -167,8 +172,9 @@ Resolve the source in this order:
    `https://github.com/stefanofornari/uzzo-workflow/tree/main/uzzo-workflow-kb/src/main/resources/uzz/skills`
    when network access is available.
 4. If none are available, create a stub `SKILL.md` for each missing workflow
-   skill using the stub template in `references/templates.md`, and clearly mark
-   the run as incomplete in the report.
+   skill other than `uzzo-init` (the skill currently running, copied from its
+   own location) using the stub template in `references/templates.md`, and
+   clearly mark the run as incomplete in the report.
 
 Copy files verbatim. Skip existing files; if an existing skill file differs from
 the canonical one, report it and leave it untouched. The shared user-story
@@ -187,8 +193,9 @@ Verify before reporting:
 - If `version.md` exists, preserve it verbatim and do not add a Keywords section.
 - Every seeded article under `library/`, `project/`, and `stories/` ends with
   `### Keywords`.
-- Every directory under `skills/` contains a `SKILL.md`, and
-  `skills/kb/references/user_story.md` exists.
+- Every directory directly under `skills/` (each skill directory) contains a
+  `SKILL.md`, and both `skills/kb/references/user_story.md` and
+  `skills/kb/references/search.md` exist.
 - `stories/index.md` contains no fabricated domains or stories.
 - No existing file was modified.
 

@@ -45,9 +45,12 @@ class AgentSkills {
         ),
         new SkillDefinition(
             "uzzo-story",
-            "Analyzes a scope.md file (and an optional users.md for persona/actor mapping) to break its functional "
+            "Analyzes a scope.md file (and users.md for persona/actor mapping) to break its functional "
                 + "domains into actionable, INVEST-compliant user stories with BDD/Gherkin acceptance criteria. "
-                + "Writes one markdown file per story under uzz/stories/[DOMAIN]/[US-ID]/, plus a domain-indexed index.md.",
+                + "Writes one markdown file per story under uzz/stories/[DOMAIN]/[US-ID]/, plus a domain-indexed index.md. "
+                + "Use this skill whenever the user asks to generate, break down, split, or update user stories from "
+                + "a scope or requirements document, mentions INVEST criteria or Gherkin/BDD acceptance criteria, or "
+                + "wants a scope.md turned into a backlog of stories — even if they don't say \"user story generator\" by name.",
             "uzz/skills/story/SKILL.md",
             "You are the Story agent."
         ),
@@ -55,7 +58,8 @@ class AgentSkills {
             "uzzo-code",
             "Safely and systematically evaluates, plans, and implements a vertical user story using TDD while "
                 + "updating an active notes.md file and the story's status. Use whenever the user asks to implement, "
-                + "build, or code up a user story, or asks to work a story from spec to tested code.",
+                + "build, or code up a user story (especially one produced by uzzo-story), or asks to work a story "
+                + "from spec to tested code.",
             "uzz/skills/code/SKILL.md",
             "You are the Code agent."
         ),

@@ -44,7 +44,7 @@ content directories:
 | `library/` | General reference: development practices, language guides, frameworks, standard definitions |
 | `project/` | Project-specific info: name, version, summary, team, timeline, repos, architecture |
 | `skills/` | Uzzo workflow skills (reusable agent instructions) |
-| `stories/` | User stories (one per file), organized by domain/feature |
+| `stories/` | User stories (one per story file), plus shared scope, users, and index articles |
 
 #### Key Rules
 
@@ -54,18 +54,21 @@ content directories:
   version; it is metadata, not an article
 - **Subdirectories**: Categorize articles into nested folders as appropriate
 - **Full relative paths**: Reference articles by complete path
-  (e.g., `stories/authentication/US101-dark-mode.md`)
+  (e.g., `stories/auth/US-000001/US-000001.md`)
 - **Keywords section**: Every article MUST end with a `### Keywords` section
-  containing search/categorization tags; this does not apply to `version.md`
+  containing search/categorization tags; this does not apply to `version.md` or
+  to skill instructions/references under `skills/`
 
 ### User Stories in the KB
 
-Each file in `stories/` contains exactly **one** user story, following the
+Each story file under `stories/[DOMAIN]/[US-ID]/` contains exactly **one** user
+story, following the
 [story template](https://github.com/stefanofornari/uzzo-workflow/blob/main/uzzo-workflow-kb/src/main/resources/uzz/skills/kb/references/user_story.md).
 Stories are organized into subdirectories by domain (e.g., `stories/backend/`,
-`stories/frontend/`). The file `stories/index.md` contains a table summarizing
-all user stories (id and title) and their status of development (`TODO`, `WIP`,
-`DONE`).
+`stories/frontend/`). `stories/` also holds `scope.md`, `users.md`, `index.md`,
+and optional domain-level `scope.md` files. The file `stories/index.md` contains
+a table summarizing all user stories (id and title) and their status of
+development (`TODO`, `WIP`, `DONE`, `BLOCKED`, `CLOSED`).
 
 The overall scope of a project or domain is summarized in a `scope.md` document
 under `stories/` or the domain's folder. Unlike `index.md`, `scope.md` is a
