@@ -93,3 +93,7 @@ To explore or integrate Uzzo Workflow into a development lifecycle, the followin
   - [**uzzo-workflow**](https://github.com/stefanofornari/uzzo-workflow/tree/main/uzzo-workflow): The primary Java engine module, containing the agents, LangChain4j integrations, scoping logic, and execution runtime.
 - [**nb-uzzo-workflow**](https://github.com/stefanofornari/nb-uzzo-workflow): The Apache NetBeans plugin integration for Uzzo Workflow. It brings interactive scoping, knowledge-base navigation, and agentic assistant features directly into the NetBeans IDE.
 - [**Viber**](https://github.com/stefanofornari/viber): A GUI that implements Uzzo Workflow development.
+
+## Applications using Uzzo Workflow
+- [**ViewDown**](https://github.com/stefanofornari/view-down) - Markdown viewer
+- [**WakeMeApp**](https://github.com/stefanofornari/wake-me-app) - Outlook meetings reminder to notify a meeting just before it starts
