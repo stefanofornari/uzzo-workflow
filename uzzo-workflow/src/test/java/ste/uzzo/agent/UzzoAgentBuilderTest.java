@@ -21,6 +21,10 @@ import static org.assertj.core.api.BDDAssertions.thenThrownBy;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Field;
+
+import dev.langchain4j.service.AiServiceContext;
+import dev.langchain4j.service.AiServices;
 
 import dev.langchain4j.data.message.ChatMessage;
 import dev.langchain4j.data.message.ChatMessageType;
@@ -120,7 +124,21 @@ public class UzzoAgentBuilderTest {
             .hasMessage("Missing system prompt resource: uzz/skills/code/SKILL.md");
     }
 
+    @Test
+    void builders_set_max_tool_calling_round_trips() throws Exception {
+        then(UzzoAgentBuilder.MAX_TOOL_CALLING_ROUND_TRIPS).isEqualTo(500);
+        then(maxToolCallingRoundTrips(UzzoAgentBuilder.ScopeAgentBuilder())).isEqualTo(500);
+        then(maxToolCallingRoundTrips(UzzoAgentBuilder.StoryAgentBuilder())).isEqualTo(500);
+        then(maxToolCallingRoundTrips(UzzoAgentBuilder.CodeAgentBuilder())).isEqualTo(500);
+    }
+
     // --------------------------------------------------------- private methods
+
+    private int maxToolCallingRoundTrips(final AiServices<?> builder) throws Exception {
+        final Field field = AiServices.class.getDeclaredField("context");
+        field.setAccessible(true);
+        return ((AiServiceContext)field.get(builder)).toolService.maxToolCallingRoundTrips();
+    }
 
     private AgentSystemMessage withoutSkills() {
         return new AgentSystemMessage() {

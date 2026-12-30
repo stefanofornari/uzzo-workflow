@@ -59,6 +59,7 @@ Functional domains:
 ## 🛠️ Technical Context & Infrastructure
 - **Development Toolchain**: Java, JavaFX, Maven, JUnit 5, TestFX, AssertJ, TDD-oriented workflow
 - **Agent Capability Framework**: LangChain4j — provides AI Services, ChatMemory, and Tools (function calling)
+- **Tool Calling Limit**: every agent built by `UzzoAgentBuilder` (scope, story, code) sets `maxToolCallingRoundTrips` to 500 (`UzzoAgentBuilder.MAX_TOOL_CALLING_ROUND_TRIPS`; LangChain4j default is 100); a host may override it on the returned builder
 - **Target Systems/Platforms**: ViberFX desktop application, ViberCLI terminal interface, embeddable host applications
 - **Skill Source**: `uzz/skills/scope/SKILL.md`
 - **Output Template**: Markdown, as defined in the Scope Definition Reviewer skill

@@ -27,6 +27,12 @@ import ste.uzzo.agent.code.UzzoCodeAgent;
  */
 public class UzzoAgentBuilder {
 
+    /**
+     * Maximum number of tool calling round trips an agent may do to answer a single request
+     * (LangChain4j default is 100). A host can override it on the returned builder.
+     */
+    public static final int MAX_TOOL_CALLING_ROUND_TRIPS = 500;
+
     private static final AgentSystemMessage SKILLS = new AgentSystemMessage();
 
     public static AiServices<UzzoScopeAgent> ScopeAgentBuilder() {
@@ -41,7 +47,8 @@ public class UzzoAgentBuilder {
         final AgentSkills agentSkills = new AgentSkills(skills, "uzzo-scope");
         return AiServices.builder(UzzoScopeAgent.class)
             .systemMessageProvider(chatMemoryId -> agentSkills.systemMessage())
-            .toolProvider(agentSkills.toolProvider());
+            .toolProvider(agentSkills.toolProvider())
+            .maxToolCallingRoundTrips(MAX_TOOL_CALLING_ROUND_TRIPS);
     }
 
     public static AiServices<UzzoStoryAgent> StoryAgentBuilder() {
@@ -56,7 +63,8 @@ public class UzzoAgentBuilder {
         final AgentSkills agentSkills = new AgentSkills(skills, "uzzo-story");
         return AiServices.builder(UzzoStoryAgent.class)
             .systemMessageProvider(chatMemoryId -> agentSkills.systemMessage())
-            .toolProvider(agentSkills.toolProvider());
+            .toolProvider(agentSkills.toolProvider())
+            .maxToolCallingRoundTrips(MAX_TOOL_CALLING_ROUND_TRIPS);
     }
 
     public static AiServices<UzzoCodeAgent> CodeAgentBuilder() {
@@ -71,6 +79,7 @@ public class UzzoAgentBuilder {
         final AgentSkills agentSkills = new AgentSkills(skills, "uzzo-code");
         return AiServices.builder(UzzoCodeAgent.class)
             .systemMessageProvider(chatMemoryId -> agentSkills.systemMessage())
-            .toolProvider(agentSkills.toolProvider());
+            .toolProvider(agentSkills.toolProvider())
+            .maxToolCallingRoundTrips(MAX_TOOL_CALLING_ROUND_TRIPS);
     }
 }
