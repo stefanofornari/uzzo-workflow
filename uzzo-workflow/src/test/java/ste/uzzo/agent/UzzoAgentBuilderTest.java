@@ -132,7 +132,25 @@ public class UzzoAgentBuilderTest {
         then(maxToolCallingRoundTrips(UzzoAgentBuilder.CodeAgentBuilder())).isEqualTo(500);
     }
 
+    @Test
+    void every_builder_answers_an_unknown_tool_with_an_error_result() throws Exception {
+        final dev.langchain4j.agent.tool.ToolExecutionRequest request = dev.langchain4j.agent.tool.ToolExecutionRequest.builder()
+            .id("call-1").name("Grep").arguments("{}").build();
+
+        for (final AiServices<?> builder : java.util.List.of(
+            UzzoAgentBuilder.ScopeAgentBuilder(), UzzoAgentBuilder.StoryAgentBuilder(), UzzoAgentBuilder.CodeAgentBuilder())) {
+            then(context(builder).toolService.applyToolHallucinationStrategy(request).resultText())
+                .contains("no tool named 'Grep'");
+        }
+    }
+
     // --------------------------------------------------------- private methods
+
+    private AiServiceContext context(final AiServices<?> builder) throws Exception {
+        final Field field = AiServices.class.getDeclaredField("context");
+        field.setAccessible(true);
+        return (AiServiceContext) field.get(builder);
+    }
 
     private int maxToolCallingRoundTrips(final AiServices<?> builder) throws Exception {
         final Field field = AiServices.class.getDeclaredField("context");

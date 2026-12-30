@@ -48,7 +48,8 @@ public class UzzoAgentBuilder {
         return AiServices.builder(UzzoScopeAgent.class)
             .systemMessageProvider(chatMemoryId -> agentSkills.systemMessage())
             .toolProvider(agentSkills.toolProvider())
-            .maxToolCallingRoundTrips(MAX_TOOL_CALLING_ROUND_TRIPS);
+            .maxToolCallingRoundTrips(MAX_TOOL_CALLING_ROUND_TRIPS)
+            .hallucinatedToolNameStrategy(new UnknownToolStrategy());
     }
 
     public static AiServices<UzzoStoryAgent> StoryAgentBuilder() {
@@ -64,7 +65,8 @@ public class UzzoAgentBuilder {
         return AiServices.builder(UzzoStoryAgent.class)
             .systemMessageProvider(chatMemoryId -> agentSkills.systemMessage())
             .toolProvider(agentSkills.toolProvider())
-            .maxToolCallingRoundTrips(MAX_TOOL_CALLING_ROUND_TRIPS);
+            .maxToolCallingRoundTrips(MAX_TOOL_CALLING_ROUND_TRIPS)
+            .hallucinatedToolNameStrategy(new UnknownToolStrategy());
     }
 
     public static AiServices<UzzoCodeAgent> CodeAgentBuilder() {
@@ -80,6 +82,7 @@ public class UzzoAgentBuilder {
         return AiServices.builder(UzzoCodeAgent.class)
             .systemMessageProvider(chatMemoryId -> agentSkills.systemMessage())
             .toolProvider(agentSkills.toolProvider())
-            .maxToolCallingRoundTrips(MAX_TOOL_CALLING_ROUND_TRIPS);
+            .maxToolCallingRoundTrips(MAX_TOOL_CALLING_ROUND_TRIPS)
+            .hallucinatedToolNameStrategy(new UnknownToolStrategy());
     }
 }
