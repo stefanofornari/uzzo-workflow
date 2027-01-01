@@ -92,8 +92,14 @@ To explore or integrate Uzzo Workflow into a development lifecycle, the followin
   - [**uzzo-workflow-kb**](https://github.com/stefanofornari/uzzo-workflow/tree/main/uzzo-workflow-kb): A lightweight, standalone artifact containing the core skills, templates, and conventions for the Uzzo Knowledge Base. It has no compile or runtime dependencies, making it easy to embed into an editor or workflow tool.
   - [**uzzo-workflow**](https://github.com/stefanofornari/uzzo-workflow/tree/main/uzzo-workflow): The primary Java engine module, containing the agents, LangChain4j integrations, scoping logic, and execution runtime.
 - [**nb-uzzo-workflow**](https://github.com/stefanofornari/nb-uzzo-workflow): The Apache NetBeans plugin integration for Uzzo Workflow. It brings interactive scoping, knowledge-base navigation, and agentic assistant features directly into the NetBeans IDE.
-- [**Viber**](https://github.com/stefanofornari/viber): A GUI that implements Uzzo Workflow development.
 
 ## Applications using Uzzo Workflow
+- [**NetBeans Uzzo Workflow Plugin**](https://github.com/stefanofornari/nb-uzzo-workflow) - NetBeans plugin to navigate Uzzo Knowledge Base and more
+- [**QuickQuestiom**](https://github.com/stefanofornari/quick-question) - Use web-based LLM chat interfaces inside a JavaFX application or as Netbeans plugin
+- [**Ste FX Controls**](https://github.com/stefanofornari/ste-fx-controls) - A set of reusable JavaFX components
+- [**UzzoCheater**](https://github.com/stefanofornari/uzzo-cheater) - LLM stub to develop agents without consuming tokones
+- [**UzzoIndexer**](https://github.com/stefanofornari/uzzo-indexer) - Uzzo library to index the Uzzo Knowledge base
+- [**UzzoMCP**](https://github.com/stefanofornari/uzzo-mcp) - Sendboxed MCP server where tools are executed restricted by the JVM Security Manager
+- [**Viber**](https://github.com/stefanofornari/viber) - Uzzo Workflow development environment
 - [**ViewDown**](https://github.com/stefanofornari/view-down) - Markdown viewer
 - [**WakeMeApp**](https://github.com/stefanofornari/wake-me-app) - Outlook meetings reminder to notify a meeting just before it starts
